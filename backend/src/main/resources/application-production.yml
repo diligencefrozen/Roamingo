@@ -1,0 +1,8 @@
+spring:
+  config:
+    activate:
+      on-profile: production
+  datasource:
+    url: "jdbc:postgresql://${DATABASE_HOST}:${DATABASE_PORT:5432}/${DATABASE_NAME}?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory&channelBinding=require"
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}

@@ -1,0 +1,23 @@
+name: roamingo
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.5@sha256:8828b03e9a95269f808abe62aa83215b22a2d3710f54a55e8040327b7b5f9932
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-roamingo}
+      POSTGRES_USER: ${POSTGRES_USER:-roamingo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-roamingo_local_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - roamingo-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  roamingo-postgres-data:

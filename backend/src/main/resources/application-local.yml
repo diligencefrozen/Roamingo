@@ -1,0 +1,8 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:roamingo}
+    username: ${POSTGRES_USER:roamingo}
+    password: ${POSTGRES_PASSWORD:roamingo_local_only}
